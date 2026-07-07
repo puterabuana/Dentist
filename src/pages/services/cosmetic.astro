@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import { img } from '../../assets/gallery';
+import { serviceSchema, faqSchema } from '../../lib/schema';
+
+const href = '/services/cosmetic/';
+const title = 'Cosmetic dentistry. Love your smile again.';
+const intro =
+  "A brighter, more even smile can be a quiet confidence boost — and it doesn't have to look done. We focus on natural-looking results that suit your face, starting with the least invasive option that gets you there.";
+
+const includes = ['Professional whitening', 'Veneers', 'Bonding', 'Smile makeovers'];
+
+const steps = [
+  { title: 'Talk it through', text: "We listen to what you'd change and show you realistic options — with honest pros, cons, and costs for each." },
+  { title: 'Preview the plan', text: 'Digital scans and mock-ups let you see where things are heading before any treatment begins.' },
+  { title: 'Gentle transformation', text: 'We work in comfortable steps, checking in on shade and shape so the result feels like you.' },
+];
+
+const reassurance =
+  "You will never be pushed toward work you don't want. If whitening is all you need, that's all we'll suggest.";
+
+const faqs = [
+  { q: 'How white will my teeth get?', a: 'Most people lighten by several shades with professional whitening. Results vary with your starting shade and habits, and we will give you a realistic idea before we begin — no overpromising.' },
+  { q: 'Do veneers look natural?', a: "They can look very natural when they're designed well. We match shape and shade to your face and existing teeth, and we'll show you a preview so there are no surprises." },
+  { q: 'How long does whitening last?', a: 'Typically one to three years, depending on coffee, tea, wine, and smoking. Simple touch-ups at home keep things bright between visits.' },
+];
+
+const related = [
+  { label: 'In-office vs. at-home whitening', href: '/blog/teeth-whitening-guide/' },
+  { label: 'Clear aligners', href: '/services/clear-aligners/' },
+];
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+  { name: 'Cosmetic', href },
+];
+---
+<BaseLayout
+  title="Cosmetic Dentistry in Austin, TX | Fernwood Dental"
+  description="Natural-looking whitening, veneers, bonding, and smile makeovers in South Austin. Subtle, comfortable cosmetic dentistry. Book a consultation today."
+  breadcrumbs={breadcrumbs}
+  schema={[serviceSchema('Cosmetic Dentistry', intro, href), faqSchema(faqs)]}
+>
+  <ServiceDetail
+    title={title}
+    intro={intro}
+    image={img.smileLaugh}
+    imageAlt="Happy patient laughing with a bright, natural smile"
+    includes={includes}
+    steps={steps}
+    reassurance={reassurance}
+    faqs={faqs}
+    related={related}
+  />
+</BaseLayout>

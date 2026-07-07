@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, services } from '../data/site';
+---
+<BaseLayout
+  title="Page not found (404) | Fernwood Dental"
+  description="We couldn't find that page. Head back home or give us a call — we're happy to help."
+  noindex={true}
+>
+  <section class="section notfound" aria-label="Page not found">
+    <div class="container">
+      <div class="notfound-inner">
+        <span class="notfound-mark" aria-hidden="true"><Icon name="leaf" size={40} /></span>
+        <p class="eyebrow">Error 404</p>
+        <h1>This page took a day off.</h1>
+        <p class="lead">
+          We couldn't find what you were looking for — but we can still help. Head back home,
+          or give us a call and we'll point you the right way.
+        </p>
+        <div class="notfound-actions">
+          <a href="/" class="btn btn-primary">Back to home</a>
+          <a href={site.phoneHref} class="btn btn-outline">
+            <Icon name="phone" size={18} /> Call {site.phone}
+          </a>
+        </div>
+        <nav class="notfound-links" aria-label="Popular pages">
+          <span>Popular:</span>
+          {services.map((s) => <a href={s.href}>{s.title}</a>)}
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .notfound-inner {
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .notfound-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 24px;
+    background: var(--mint-soft);
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .notfound .lead {
+    margin-inline: auto;
+    margin-top: 1rem;
+  }
+  .notfound-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .notfound-links {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .notfound-links a {
+    color: var(--mint);
+    font-weight: 600;
+  }
+</style>

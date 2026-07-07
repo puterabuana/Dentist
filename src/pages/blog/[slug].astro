@@ -1,0 +1,181 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchImage from '../../components/ArchImage.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { articleSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const href = `/blog/${post.id}/`;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: post.data.title, href },
+];
+---
+<BaseLayout
+  title={post.data.metaTitle}
+  description={post.data.metaDescription}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  schema={articleSchema({
+    title: post.data.title,
+    description: post.data.metaDescription,
+    href,
+    datePublished: post.data.date.toISOString(),
+    author: post.data.author,
+    image: post.data.hero.src,
+  })}
+>
+  <article class="post">
+    <header class="post-header">
+      <div class="container narrow">
+        <p class="post-meta reveal">
+          <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{post.data.readingTime}</span>
+        </p>
+        <h1 class="reveal">{post.data.title}</h1>
+        <p class="post-author reveal">By {post.data.author}</p>
+      </div>
+      <div class="container">
+        <ArchImage src={post.data.hero} alt={post.data.heroAlt} ratio="16 / 9" class="post-hero reveal" eager sizes="(max-width: 1024px) 92vw, 960px" />
+      </div>
+    </header>
+
+    <div class="container narrow">
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        post.data.related.length > 0 && (
+          <aside class="related-box">
+            <h2>Keep reading</h2>
+            <ul>
+              {post.data.related.map((r) => (
+                <li>
+                  <a href={r.href}>{r.label} <Icon name="arrow-right" size={16} /></a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+  </article>
+
+  <CtaBand
+    eyebrow="Questions?"
+    title="Talk to a gentle dentist."
+    text="Book a visit or call us — we're happy to help, no pressure."
+    secondaryLabel="Read more articles"
+    secondaryHref="/blog/"
+  />
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+  .post-header {
+    padding-top: 1rem;
+  }
+  .post-meta {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 0.75rem;
+  }
+  .post-header h1 {
+    margin: 0;
+  }
+  .post-author {
+    color: var(--mint);
+    font-weight: 600;
+    margin: 1rem 0 1.5rem;
+  }
+  .post-hero {
+    max-width: 960px;
+    margin: 0 auto 2.5rem;
+  }
+  .post-hero :global(.arch) {
+    border-radius: 120px 120px 16px 16px;
+  }
+
+  .prose {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  .prose :global(h2) {
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    margin-top: 2.5rem;
+  }
+  .prose :global(h3) {
+    margin-top: 1.75rem;
+  }
+  .prose :global(p) {
+    margin: 0 0 1.15rem;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1.15rem;
+    padding-left: 1.4rem;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  .prose :global(strong) {
+    color: var(--ink);
+  }
+  .prose :global(a) {
+    color: var(--mint);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .related-box {
+    margin-top: 3rem;
+    background: var(--mint-soft);
+    border-radius: 20px;
+    padding: 1.75rem 2rem;
+  }
+  .related-box h2 {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+  }
+  .related-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .related-box a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .related-box a:hover {
+    color: var(--mint);
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  body: string;
+  author: string;
+}
+const { body, author } = Astro.props;
+---
+<figure class="review-card card reveal">
+  <div class="stars" aria-label="5 out of 5 stars">
+    {Array.from({ length: 5 }).map(() => <Icon name="star" size={18} />)}
+  </div>
+  <blockquote>{body}</blockquote>
+  <figcaption>— {author}</figcaption>
+</figure>
+
+<style>
+  .review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin: 0;
+  }
+  .stars {
+    display: flex;
+    gap: 0.15rem;
+    color: var(--honey);
+  }
+  blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  figcaption {
+    color: var(--muted);
+    font-weight: 600;
+  }
+</style>

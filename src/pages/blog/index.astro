@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArchImage from '../../components/ArchImage.astro';
+import Icon from '../../components/Icon.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+];
+---
+<BaseLayout
+  title="The Fernwood Journal | Dental Tips & Advice, Austin TX"
+  description="Plain, helpful dental advice from Fernwood Dental in South Austin — on anxiety, checkups, whitening, and taking better care of your smile."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    eyebrow="Journal"
+    title="The Fernwood journal."
+    lead="Plain, helpful advice on taking care of your teeth — no fear tactics, no jargon."
+  />
+
+  <section class="section" aria-label="Blog posts">
+    <div class="container">
+      <div class="post-grid">
+        {
+          posts.map((post) => (
+            <article class="post-card reveal">
+              <a href={`/blog/${post.id}/`} class="post-media" tabindex="-1" aria-hidden="true">
+                <ArchImage src={post.data.hero} alt={post.data.heroAlt} ratio="3 / 2" sizes="(max-width: 900px) 92vw, 380px" />
+              </a>
+              <div class="post-body">
+                <p class="post-meta">
+                  <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.data.readingTime}</span>
+                </p>
+                <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+                <p class="post-excerpt">{post.data.excerpt}</p>
+                <a href={`/blog/${post.id}/`} class="post-link">
+                  Read article <Icon name="arrow-right" size={18} />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .post-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .post-media {
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+  .post-media :global(.arch) {
+    border-radius: 90px 90px 16px 16px;
+  }
+  .post-meta {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+  }
+  .post-card h2 {
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem;
+  }
+  .post-card h2 a {
+    color: var(--ink);
+  }
+  .post-card h2 a:hover {
+    color: var(--mint);
+    text-decoration: none;
+  }
+  .post-excerpt {
+    color: var(--muted);
+    margin: 0 0 1rem;
+    flex-grow: 1;
+  }
+  .post-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--mint);
+  }
+  @media (max-width: 900px) {
+    .post-grid {
+      grid-template-columns: 1fr;
+      max-width: 520px;
+      margin-inline: auto;
+    }
+  }
+</style>

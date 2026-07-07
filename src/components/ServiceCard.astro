@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  href: string;
+  icon: string;
+  summary: string;
+}
+const { title, href, icon, summary } = Astro.props;
+---
+<a href={href} class="service-card card reveal">
+  <span class="service-icon" aria-hidden="true"><Icon name={icon} size={26} /></span>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  <span class="service-more">Learn more <Icon name="arrow-right" size={18} /></span>
+</a>
+
+<style>
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .service-card:hover {
+    text-decoration: none;
+    transform: translateY(-4px);
+    border-color: var(--mint);
+    box-shadow: 0 14px 40px rgba(18, 58, 52, 0.1);
+  }
+  .service-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--mint-soft);
+    color: var(--ink);
+  }
+  .service-card h3 {
+    margin: 0.25rem 0 0;
+  }
+  .service-card p {
+    color: var(--muted);
+    margin: 0;
+    flex-grow: 1;
+  }
+  .service-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--mint);
+    margin-top: 0.5rem;
+  }
+  .service-card:hover .service-more {
+    gap: 0.65rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-card:hover {
+      transform: none;
+    }
+  }
+</style>

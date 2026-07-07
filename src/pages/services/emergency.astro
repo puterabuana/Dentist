@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import { img } from '../../assets/gallery';
+import { serviceSchema, faqSchema } from '../../lib/schema';
+
+const href = '/services/emergency/';
+const title = 'Dental emergencies. Call us — we keep room for you.';
+const intro =
+  "Tooth pain has a way of ruining everything until it's dealt with. We hold same-day slots open for exactly this, so you can get seen fast, get comfortable, and get on with your day.";
+
+const includes = ['Toothaches', 'Chips & breaks', 'Lost fillings/crowns', 'Knocked-out teeth', 'Swelling'];
+
+const steps = [
+  { title: 'Call first thing', text: 'Phone us as early as you can. We will triage over the phone and get you a same-day time whenever possible.' },
+  { title: 'Fast relief', text: "When you arrive, our first job is to get you out of pain and figure out exactly what's going on." },
+  { title: 'A clear next step', text: 'We stabilise the problem and lay out your options — no rushed decisions, no surprise bills.' },
+];
+
+const reassurance =
+  "Emergencies are stressful enough. We'll stay calm, keep you informed, and take good care of you.";
+
+const faqs = [
+  { q: 'What counts as an emergency?', a: 'Severe or lasting tooth pain, swelling, a knocked-out or badly broken tooth, a lost filling or crown, or any bleeding that will not stop. When in doubt, call us and we will help you decide.' },
+  { q: 'Can you see me today?', a: 'Usually, yes. We keep same-day slots open for urgent problems. Call as early in the day as you can so we can fit you in.' },
+  { q: 'What do I do right now?', a: 'For a knocked-out tooth, keep it moist — in milk or tucked against your cheek — and call us immediately. For pain or swelling, a cold compress and over-the-counter pain relief can help until we see you. Avoid very hot, cold, or hard foods.' },
+];
+
+const related = [
+  { label: 'General & preventive care', href: '/services/general-preventive/' },
+  { label: 'Contact & book', href: '/contact/' },
+];
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+  { name: 'Emergency Care', href },
+];
+---
+<BaseLayout
+  title="Emergency Dentist in Austin, TX | Fernwood Dental"
+  description="Same-day emergency dental care in South Austin for pain, chips, and lost fillings. Call (512) 555-0142 — we keep room for you. Get seen fast."
+  breadcrumbs={breadcrumbs}
+  schema={[serviceSchema('Emergency Dental Care', intro, href), faqSchema(faqs)]}
+>
+  <ServiceDetail
+    title={title}
+    intro={intro}
+    image={img.emergencyClinical}
+    imageAlt="Fernwood dentist treating an emergency patient in the treatment room"
+    includes={includes}
+    steps={steps}
+    reassurance={reassurance}
+    faqs={faqs}
+    related={related}
+  />
+</BaseLayout>

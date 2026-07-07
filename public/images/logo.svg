@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="Fernwood Dental">
+  <rect x="0" y="8" width="48" height="48" rx="14" fill="#DDF1EA"/>
+  <path d="M27 47A14 14 0 0 1 24 19C36 16.5 38.5 16 42 11c1.5 4 3 8.5 3 15 0 11-9 21-18 21Z" fill="none" stroke="#2FB89B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M12 48c0-6 4-10 10-11" fill="none" stroke="#2FB89B" stroke-width="3" stroke-linecap="round"/>
+  <text x="62" y="41" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#123A34">Fernwood<tspan fill="#2FB89B">.</tspan></text>
+</svg>

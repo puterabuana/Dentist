@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ArchImage from '../components/ArchImage.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { img } from '../assets/gallery';
+
+const team = [
+  {
+    name: 'Dr. Maya Reyes, DDS',
+    role: 'Lead dentist',
+    bio: 'Known for explaining everything before she does it.',
+    photo: img.maya,
+  },
+  {
+    name: 'Dr. Alan Whitfield, DDS',
+    role: 'Cosmetic & aligners',
+    bio: 'Believes no question is a silly one.',
+    photo: img.alan,
+  },
+  {
+    name: 'Priya Anand, RDH',
+    role: 'Lead hygienist',
+    bio: 'Makes the cleaning chair the calmest seat in the building.',
+    photo: img.priya,
+  },
+];
+
+const values = [
+  'Gentle by default',
+  'Honest about cost',
+  'No unnecessary treatment',
+  'Your pace, always',
+];
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+---
+<BaseLayout
+  title="About Fernwood Dental | Gentle Dentist in Austin, TX"
+  description="Meet the team behind Fernwood Dental — a calm, modern South Austin practice built for people who dread the dentist. Learn our approach."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    eyebrow="About Fernwood"
+    title="A calmer kind of dental practice."
+  />
+
+  <section class="section story" aria-label="Our story">
+    <div class="container story-grid">
+      <div class="reveal">
+        <p class="lead">
+          Fernwood started with a simple frustration: too many people dread the dentist, and too
+          many practices give them good reason to. We built the practice we'd want for our own
+          families — unhurried, honest, and genuinely gentle.
+        </p>
+        <p>
+          The name says it out loud. <em>Fern</em> and <em>wood</em> — something green and calm,
+          the opposite of the cold, clinical rooms most of us picture. We carried that idea into
+          everything: soft light instead of glare, plants instead of posters, and a team that
+          talks to you like a person, not a chart.
+        </p>
+        <p>
+          The tech is modern where it counts. Digital scans replace the old goopy molds, X-rays
+          use a fraction of the radiation, and quieter tools take the edge off. But the real
+          difference is the pace. We build in time to explain, to answer questions, and to check
+          in — so nothing happens before you're ready for it.
+        </p>
+        <p>
+          And we'll never sell you work you don't need. We check your coverage up front, give you
+          straight answers on cost, and let you decide. That's the whole philosophy: gentle care,
+          honest advice, your pace.
+        </p>
+      </div>
+      <ArchImage
+        src={img.aboutRoom}
+        alt="A bright, calm treatment room at the Fernwood Dental practice"
+        ratio="4 / 5"
+        class="reveal story-photo"
+        sizes="(max-width: 900px) 92vw, 380px"
+      />
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="team-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Meet the team</p>
+        <h2 id="team-h">The people you'll actually see</h2>
+        <p class="lead">A small team, on purpose. You'll get to know us, and we'll get to know you.</p>
+      </div>
+      <div class="team-grid">
+        {
+          team.map((member) => (
+            <article class="team-card reveal">
+              <ArchImage
+                src={member.photo}
+                alt={`Portrait of ${member.name}, ${member.role} at Fernwood Dental`}
+                ratio="1 / 1"
+                sizes="(max-width: 900px) 92vw, 240px"
+              />
+              <h3>{member.name}</h3>
+              <p class="team-role">{member.role}</p>
+              <p class="team-bio">{member.bio}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="values-h">
+    <div class="container">
+      <h2 id="values-h" class="reveal values-title">What we stand for</h2>
+      <ul class="values-strip">
+        {
+          values.map((v) => (
+            <li class="reveal">
+              <span class="value-icon" aria-hidden="true"><Icon name="check" size={18} /></span>
+              {v}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Come see for yourself"
+    title="Book your first visit."
+    text="Meet the team, take a look around, and find out what calm dentistry actually feels like."
+    secondaryLabel="New patient info"
+    secondaryHref="/new-patients/"
+  />
+</BaseLayout>
+
+<style>
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .story-photo {
+    max-width: 380px;
+    position: sticky;
+    top: 100px;
+  }
+  .section-tint {
+    background: linear-gradient(180deg, var(--paper), #f3f0e8);
+  }
+  .section-head {
+    max-width: 60ch;
+    margin-bottom: 2.5rem;
+  }
+  .section-head h2 {
+    margin: 0;
+  }
+  .section-head .lead {
+    margin-top: 0.75rem;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .team-card {
+    text-align: center;
+  }
+  .team-card :global(.arch) {
+    max-width: 240px;
+    margin: 0 auto 1.25rem;
+  }
+  .team-card h3 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .team-role {
+    color: var(--mint);
+    font-weight: 600;
+    margin: 0.25rem 0 0.5rem;
+  }
+  .team-bio {
+    color: var(--muted);
+    margin: 0;
+  }
+  .values-title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .values-strip {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .values-strip li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--mint-soft);
+    color: var(--ink);
+    font-weight: 600;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+  }
+  .value-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--mint);
+  }
+
+  @media (max-width: 900px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+    }
+    .story-photo {
+      position: static;
+      max-width: 320px;
+    }
+    .team-grid {
+      grid-template-columns: 1fr;
+      max-width: 360px;
+      margin-inline: auto;
+    }
+  }
+</style>

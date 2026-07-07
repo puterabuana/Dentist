@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+
+const detail = [
+  {
+    title: 'General & Preventive',
+    href: '/services/general-preventive/',
+    icon: 'shield-check',
+    summary:
+      'The everyday care that keeps small problems small. Gentle cleanings, honest advice, and a plan you can actually follow.',
+    treatments: ['Exams & cleanings', 'Digital X-rays', 'Fillings', 'Gum health', 'Night guards', "Kids' checkups"],
+  },
+  {
+    title: 'Cosmetic',
+    href: '/services/cosmetic/',
+    icon: 'sparkles',
+    summary:
+      'Brighten, straighten, and refine — results that look like you on a good day, never fake or overdone.',
+    treatments: ['Professional whitening', 'Veneers', 'Bonding', 'Smile makeovers'],
+  },
+  {
+    title: 'Clear Aligners',
+    href: '/services/clear-aligners/',
+    icon: 'align-center',
+    summary:
+      'Straighter teeth without the metal. A 3D scan shows your result before you start, then custom aligners do the work.',
+    treatments: ['3D scan & preview', 'Custom aligner sets', 'Progress check-ins', 'Retainers'],
+  },
+  {
+    title: 'Emergency Care',
+    href: '/services/emergency/',
+    icon: 'phone-call',
+    summary:
+      'Pain, chips, and lost fillings do not wait — and neither do we. Call first thing and we will keep room for you.',
+    treatments: ['Toothaches', 'Chips & breaks', 'Lost fillings/crowns', 'Knocked-out teeth', 'Swelling'],
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+];
+---
+<BaseLayout
+  title="Dental Services in Austin, TX | Fernwood Dental"
+  description="Preventive, cosmetic, orthodontic, and emergency dental care in South Austin. Gentle, modern treatment with clear pricing. See all services."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    eyebrow="Services"
+    title="Dental care that fits your life."
+    lead="From routine cleanings to a brighter smile, everything we do is built around comfort and clear communication. Here's how we can help."
+  />
+
+  <section class="section" aria-label="Service list">
+    <div class="container">
+      <div class="services-detail-grid">
+        {
+          detail.map((s) => (
+            <article class="card service-detail-card reveal">
+              <span class="sd-icon" aria-hidden="true"><Icon name={s.icon} size={28} /></span>
+              <h2>{s.title}</h2>
+              <p>{s.summary}</p>
+              <ul class="treatments">
+                {s.treatments.map((t) => (
+                  <li><Icon name="check" size={16} /> {t}</li>
+                ))}
+              </ul>
+              <a href={s.href} class="sd-link">Learn more <Icon name="arrow-right" size={18} /></a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Not sure where to start?"
+    title="Tell us what's going on."
+    text="Book a visit and we'll point you in the right direction — no pressure, no upselling."
+    secondaryLabel="New patient info"
+    secondaryHref="/new-patients/"
+  />
+</BaseLayout>
+
+<style>
+  .services-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .service-detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .sd-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--mint-soft);
+    color: var(--ink);
+  }
+  .service-detail-card h2 {
+    margin: 0.25rem 0 0;
+    font-size: 1.6rem;
+  }
+  .service-detail-card > p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .treatments {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 1rem;
+  }
+  .treatments li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .treatments :global(svg) {
+    color: var(--mint);
+    flex-shrink: 0;
+  }
+  .sd-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--mint);
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 820px) {
+    .services-detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 420px) {
+    .treatments {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

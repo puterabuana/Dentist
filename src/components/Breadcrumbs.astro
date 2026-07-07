@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  items: { name: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <div class="container">
+    <ol>
+      {
+        items.map((item, i) => (
+          <li>
+            {i < items.length - 1 ? (
+              <>
+                <a href={item.href}>{item.name}</a>
+                <span class="sep" aria-hidden="true"><Icon name="chevron-down" size={14} class="rot" /></span>
+              </>
+            ) : (
+              <span aria-current="page">{item.name}</span>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</nav>
+
+<style>
+  .breadcrumbs {
+    padding-top: 1.25rem;
+    font-size: 0.9rem;
+  }
+  ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  a {
+    color: var(--muted);
+  }
+  a:hover {
+    color: var(--mint);
+  }
+  [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .sep :global(.rot) {
+    transform: rotate(-90deg);
+    color: var(--line);
+  }
+</style>

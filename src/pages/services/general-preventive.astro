@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import { img } from '../../assets/gallery';
+import { serviceSchema, faqSchema } from '../../lib/schema';
+
+const href = '/services/general-preventive/';
+const title = 'General & preventive dentistry. Keep small problems small.';
+const intro =
+  "Routine care is the easiest dentistry there is — and the most valuable. Regular exams and gentle cleanings catch little things before they turn into big, expensive ones. We'll keep it simple, comfortable, and honest.";
+
+const includes = [
+  'Exams & cleanings',
+  'Digital X-rays',
+  'Fillings',
+  'Gum health',
+  'Night guards',
+  "Kids' checkups",
+];
+
+const steps = [
+  { title: 'Gentle check-in', text: 'We review your history, ask about any worries, and take a look with low-dose digital X-rays.' },
+  { title: 'Comfortable cleaning', text: 'A thorough but gentle cleaning and polish, at your pace, with breaks whenever you need one.' },
+  { title: 'A clear plan', text: 'We walk you through what we see in plain language — and only recommend what you actually need.' },
+];
+
+const reassurance =
+  "If it's been a while, that's okay. There's no lecture here — just a fresh start and a team that's genuinely glad you came in.";
+
+const faqs = [
+  { q: 'How often should I come in?', a: 'For most people, a checkup and cleaning every six months keeps things on track. If you have gum concerns or a history of cavities, we may suggest coming in a little more often — but we will always explain why.' },
+  { q: 'Do cleanings hurt?', a: "They shouldn't. If your gums are sensitive or inflamed, we go slower and can numb the area. Tell us the moment anything feels uncomfortable and we'll adjust." },
+  { q: 'Are X-rays safe?', a: 'Yes. Our digital X-rays use a very low dose of radiation — a fraction of older film — and we only take them when they will actually help your care.' },
+];
+
+const related = [
+  { label: 'New patient info', href: '/new-patients/' },
+  { label: 'How often you really need a checkup', href: '/blog/how-often-dental-checkup/' },
+];
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+  { name: 'General & Preventive', href },
+];
+---
+<BaseLayout
+  title="General & Preventive Dentistry in Austin, TX | Fernwood Dental"
+  description="Gentle exams, cleanings, digital X-rays, and fillings in South Austin. Preventive care that keeps small problems small. Book your checkup today."
+  breadcrumbs={breadcrumbs}
+  schema={[serviceSchema('General & Preventive Dentistry', intro, href), faqSchema(faqs)]}
+>
+  <ServiceDetail
+    title={title}
+    intro={intro}
+    image={img.exam}
+    imageAlt="Dentist gently checking a patient's teeth with a dental mirror during a routine exam"
+    includes={includes}
+    steps={steps}
+    reassurance={reassurance}
+    faqs={faqs}
+    related={related}
+  />
+</BaseLayout>

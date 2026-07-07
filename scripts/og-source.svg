@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FBFAF6"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <defs>
+    <radialGradient id="g" cx="82%" cy="12%" r="70%">
+      <stop offset="0" stop-color="#DDF1EA"/>
+      <stop offset="1" stop-color="#FBFAF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- arch motif right -->
+  <path d="M760 630V300a170 170 0 0 1 340 0v330Z" fill="#DDF1EA"/>
+  <path d="M820 630V320a110 110 0 0 1 220 0v310Z" fill="#2FB89B" opacity="0.18"/>
+  <g transform="translate(900 300)">
+    <rect x="-34" y="30" width="68" height="120" rx="12" fill="#123A34"/>
+    <path d="M0 30C-36 18 -60 -22 -48 -74 -4 -66 20 -26 0 30Z" fill="#2FB89B"/>
+    <path d="M0 30C36 10 48 -38 24 -86 -16 -66 -20 -18 0 30Z" fill="#3FC7AA"/>
+  </g>
+
+  <!-- brand mark -->
+  <g transform="translate(90 84)">
+    <rect width="60" height="60" rx="16" fill="#123A34"/>
+    <path d="M32 47A17 17 0 0 1 29 15C43 12 46 11 51 5c2 5 3.5 10 3.5 18 0 13-11 24-22 24Z" fill="none" stroke="#2FB89B" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <text x="168" y="126" font-family="Georgia, serif" font-size="34" font-weight="600" fill="#123A34">Fernwood Dental</text>
+
+  <text x="90" y="300" font-family="Georgia, serif" font-size="82" font-weight="600" fill="#123A34">Gentle dentistry,</text>
+  <text x="90" y="392" font-family="Georgia, serif" font-size="82" font-weight="600" fill="#123A34">done right.</text>
+  <text x="92" y="466" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#5A6B66">Calm, modern family dentistry in South Austin, TX</text>
+
+  <g transform="translate(92 520)">
+    <rect width="240" height="58" rx="29" fill="#123A34"/>
+    <text x="120" y="37" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Book a visit</text>
+    <text x="270" y="37" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#123A34">(512) 555-0142</text>
+  </g>
+</svg>

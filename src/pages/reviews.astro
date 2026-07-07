@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { reviews } from '../data/reviews';
+import { reviewsSchema } from '../lib/schema';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Reviews', href: '/reviews/' },
+];
+---
+<BaseLayout
+  title="Patient Reviews | Fernwood Dental, Austin TX"
+  description="See why South Austin families choose Fernwood Dental. Read patient reviews on gentle care, honest pricing, and same-day emergencies."
+  breadcrumbs={breadcrumbs}
+  schema={reviewsSchema(reviews)}
+>
+  <PageHero
+    eyebrow="Reviews"
+    title="What our patients say."
+    lead="Real reassurance from people who used to dread this."
+  >
+    <div class="rating-summary reveal">
+      <span class="rating-stars" aria-hidden="true">
+        {Array.from({ length: 5 }).map(() => <Icon name="star" size={22} />)}
+      </span>
+      <span class="rating-value">{site.rating.value.toFixed(1)}</span>
+      <span class="rating-count">from {site.rating.count}+ reviews</span>
+    </div>
+    <p class="sample-note">Sample testimonials, shown for demonstration.</p>
+  </PageHero>
+
+  <section class="section" aria-label="Patient testimonials">
+    <div class="container">
+      <div class="reviews-grid">
+        {reviews.map((r) => <ReviewCard {...r} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Join them"
+    title="Become a Fernwood patient."
+    text="Book your first visit and see what the reviews are about."
+    secondaryLabel="New patient info"
+    secondaryHref="/new-patients/"
+  />
+</BaseLayout>
+
+<style>
+  .rating-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.6rem 1.15rem;
+    box-shadow: var(--shadow-soft);
+  }
+  .rating-stars {
+    display: inline-flex;
+    gap: 0.1rem;
+    color: var(--honey);
+  }
+  .rating-value {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+  }
+  .rating-count {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .sample-note {
+    margin-top: 0.85rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  @media (max-width: 1024px) {
+    .reviews-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 680px) {
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  soft?: boolean;
+}
+const {
+  eyebrow,
+  title,
+  text,
+  primaryLabel = 'Book a visit',
+  primaryHref = '/contact/',
+  secondaryLabel,
+  secondaryHref,
+  soft = false,
+} = Astro.props;
+---
+<section class="section cta-band-wrap" aria-label={title}>
+  <div class="container">
+    <div class:list={['cta-band reveal', { soft }]}>
+      <div class="cta-copy">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2>{title}</h2>
+        {text && <p class="lead">{text}</p>}
+      </div>
+      <div class="cta-actions">
+        <a href={primaryHref} class="btn btn-accent">{primaryLabel}</a>
+        {
+          secondaryLabel && secondaryHref && (
+            <a href={secondaryHref} class="btn btn-outline">{secondaryLabel}</a>
+          )
+        }
+        <a href={site.phoneHref} class="cta-phone">
+          <Icon name="phone" size={18} /> {site.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 28px;
+    padding: clamp(2rem, 5vw, 3.25rem);
+    box-shadow: var(--shadow-soft);
+  }
+  .cta-band.soft {
+    background: var(--mint-soft);
+    color: var(--ink);
+  }
+  .cta-band :global(h2) {
+    color: inherit;
+    margin: 0;
+  }
+  .cta-band.soft .eyebrow {
+    color: var(--ink);
+  }
+  .cta-copy .lead {
+    color: inherit;
+    opacity: 0.85;
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+  }
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .cta-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: inherit;
+    font-weight: 600;
+  }
+  .cta-phone:hover {
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  /* btn-outline on dark background: force white text + white border */
+  .cta-band:not(.soft) :global(.btn-outline) {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .cta-band:not(.soft) :global(.btn-outline:hover) {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+</style>

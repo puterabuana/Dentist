@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import { img } from '../../assets/gallery';
+import { serviceSchema, faqSchema } from '../../lib/schema';
+
+const href = '/services/clear-aligners/';
+const title = 'Clear aligners. Straighter teeth, no metal.';
+const intro =
+  'Clear aligners are a low-key way to straighten your teeth — removable, comfortable, and nearly invisible. We start with a 3D scan so you can preview your future smile before committing to anything.';
+
+const includes = ['3D scan & preview', 'Custom aligner sets', 'Progress check-ins', 'Retainers'];
+
+const steps = [
+  { title: '3D scan & preview', text: 'A quick digital scan (no goopy molds) maps your teeth and shows a preview of the finished result.' },
+  { title: 'Your custom sets', text: 'We hand you a series of clear aligners. You swap to the next set every week or two as your teeth gently shift.' },
+  { title: 'Check-ins & retainer', text: 'Occasional quick visits keep you on track, and a retainer at the end keeps your new smile in place.' },
+];
+
+const reassurance =
+  "There's no pressure to start today. Come in for the scan, see the preview, and decide in your own time.";
+
+const faqs = [
+  { q: 'How long does treatment take?', a: 'Most people finish in six to eighteen months, depending on how much movement is needed. We will give you a realistic timeline after your 3D scan.' },
+  { q: 'Are aligners painful?', a: "They're not painful, but you may feel gentle pressure for a day or two after switching to a new set. That feeling means they're working, and it fades quickly." },
+  { q: 'Can I eat with them in?', a: 'Take them out to eat and drink anything other than water, then pop them back in. Aim to wear them 20–22 hours a day for the best results.' },
+];
+
+const related = [
+  { label: 'Cosmetic dentistry', href: '/services/cosmetic/' },
+  { label: 'New patient info', href: '/new-patients/' },
+];
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+  { name: 'Clear Aligners', href },
+];
+---
+<BaseLayout
+  title="Clear Aligners in Austin, TX | Fernwood Dental"
+  description="Straighten your teeth with clear, removable aligners in South Austin. 3D scan preview, custom sets, and check-ins — no metal braces. Book a scan today."
+  breadcrumbs={breadcrumbs}
+  schema={[serviceSchema('Clear Aligners', intro, href), faqSchema(faqs)]}
+>
+  <ServiceDetail
+    title={title}
+    intro={intro}
+    image={img.aligner}
+    imageAlt="Patient placing a clear aligner tray to straighten their teeth"
+    includes={includes}
+    steps={steps}
+    reassurance={reassurance}
+    faqs={faqs}
+    related={related}
+  />
+</BaseLayout>

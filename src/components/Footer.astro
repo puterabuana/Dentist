@@ -1,0 +1,208 @@
+---
+import { site, nav, services } from '../data/site';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="brand" aria-label={`${site.name} — home`}>
+        <span class="brand-mark" aria-hidden="true"><Icon name="leaf" size={22} /></span>
+        <span class="brand-name">Fernwood<span class="brand-dot">.</span></span>
+      </a>
+      <p class="footer-tagline">
+        Gentle, modern dentistry for people who'd rather be anywhere else.
+      </p>
+      <div class="footer-social" aria-label="Social media">
+        <a href={site.social.facebook} aria-label="Facebook" class="social-btn">
+          <span aria-hidden="true">f</span>
+        </a>
+        <a href={site.social.instagram} aria-label="Instagram" class="social-btn">
+          <span aria-hidden="true">◎</span>
+        </a>
+        <a href={site.social.google} aria-label="Google Business Profile" class="social-btn">
+          <span aria-hidden="true">G</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-heading">Explore</h2>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Services">
+      <h2 class="footer-heading">Services</h2>
+      <ul>
+        {services.map((s) => <li><a href={s.href}>{s.title}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="footer-col footer-contact">
+      <h2 class="footer-heading">Visit us</h2>
+      <address>
+        <p>
+          <Icon name="map-pin" size={16} />
+          {site.address.street}<br />
+          <span class="indent">{site.address.locality}, {site.address.region} {site.address.postalCode}</span>
+        </p>
+        <p>
+          <a href={site.phoneHref}><Icon name="phone" size={16} /> {site.phone}</a>
+        </p>
+        <p>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={16} /> {site.email}</a>
+        </p>
+      </address>
+      <ul class="footer-hours">
+        {site.hoursHuman.map((h) => (
+          <li><span>{h.label}</span><span>{h.value}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="disclaimer">
+      This is a demo project built for portfolio purposes. Fernwood Dental is not a real business.
+    </p>
+    <p class="copyright">&copy; {year} Fernwood Dental. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: #d7e4df;
+    margin-top: 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+    gap: 2.5rem;
+    padding-block: 3.5rem 2.5rem;
+  }
+  .footer-brand .brand,
+  .footer-brand .brand-name {
+    color: #fff;
+  }
+  .footer-brand .brand-mark {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--mint);
+  }
+  .footer-tagline {
+    color: #a9c1ba;
+    max-width: 30ch;
+    margin-top: 1rem;
+  }
+  .footer-social {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .social-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-weight: 700;
+  }
+  .social-btn:hover {
+    background: var(--mint);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .footer-heading {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8fa8a1;
+    margin: 0 0 1rem;
+  }
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .footer-col a {
+    color: #d7e4df;
+  }
+  .footer-col a:hover {
+    color: #fff;
+  }
+  .footer-contact address {
+    font-style: normal;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .footer-contact p {
+    margin: 0;
+    color: #d7e4df;
+  }
+  .footer-contact address :global(svg) {
+    display: inline;
+    vertical-align: -3px;
+    margin-right: 0.3rem;
+    color: var(--mint);
+  }
+  .indent {
+    padding-left: 1.35rem;
+    display: inline-block;
+  }
+  .footer-hours {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+  .footer-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #a9c1ba;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 0.4rem;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .disclaimer {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #8fa8a1;
+    font-style: italic;
+  }
+  .copyright {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #8fa8a1;
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
