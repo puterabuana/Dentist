@@ -2,6 +2,11 @@
 import { site, nav, services } from '../data/site';
 import Icon from './Icon.astro';
 const year = new Date().getFullYear();
+const socialLinks = [
+  { href: site.social.facebook, label: 'Facebook', mark: 'f' },
+  { href: site.social.instagram, label: 'Instagram', mark: '◎' },
+  { href: site.social.google, label: 'Google Business Profile', mark: 'G' },
+].filter((item) => item.href && item.href !== '#');
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -13,17 +18,15 @@ const year = new Date().getFullYear();
       <p class="footer-tagline">
         Gentle, modern dentistry for people who'd rather be anywhere else.
       </p>
-      <div class="footer-social" aria-label="Social media">
-        <a href={site.social.facebook} aria-label="Facebook" class="social-btn">
-          <span aria-hidden="true">f</span>
-        </a>
-        <a href={site.social.instagram} aria-label="Instagram" class="social-btn">
-          <span aria-hidden="true">◎</span>
-        </a>
-        <a href={site.social.google} aria-label="Google Business Profile" class="social-btn">
-          <span aria-hidden="true">G</span>
-        </a>
-      </div>
+      {socialLinks.length > 0 && (
+        <div class="footer-social" aria-label="Social media">
+          {socialLinks.map((item) => (
+            <a href={item.href} aria-label={item.label} class="social-btn">
+              <span aria-hidden="true">{item.mark}</span>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
 
     <nav class="footer-col" aria-label="Site">
@@ -53,7 +56,7 @@ const year = new Date().getFullYear();
           <a href={site.phoneHref}><Icon name="phone" size={16} /> {site.phone}</a>
         </p>
         <p>
-          <a href={`mailto:${site.email}`}><Icon name="mail" size={16} /> {site.email}</a>
+          <a href="/contact/"><Icon name="mail" size={16} /> Send a message</a>
         </p>
       </address>
       <ul class="footer-hours">

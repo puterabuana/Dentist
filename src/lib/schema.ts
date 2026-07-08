@@ -1,10 +1,13 @@
 import { site } from '../data/site';
 
 const SITE = site.url;
+const socialProfiles = [site.social.facebook, site.social.instagram, site.social.google].filter(
+  (u) => u && u !== '#'
+);
 
 // LocalBusiness / Dentist — full NAP, hours, geo. Used on Home + Contact.
 export function dentistSchema() {
-  return {
+  const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
     '@id': `${SITE}/#dentist`,
@@ -12,9 +15,11 @@ export function dentistSchema() {
     description: site.description,
     url: SITE,
     telephone: site.phone,
-    email: site.email,
     image: `${SITE}/images/og-default.png`,
     priceRange: '$$',
+    medicalSpecialty: 'Dentistry',
+    currenciesAccepted: 'USD',
+    paymentAccepted: 'Cash, Credit Card, Insurance',
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.street,
@@ -38,25 +43,40 @@ export function dentistSchema() {
       '@type': 'AggregateRating',
       ratingValue: site.rating.value,
       reviewCount: site.rating.count,
+      bestRating: 5,
+      worstRating: 1,
     },
     areaServed: 'South Austin, TX',
-    sameAs: [site.social.facebook, site.social.instagram, site.social.google].filter(
-      (u) => u && u !== '#'
-    ),
   };
+
+  if (socialProfiles.length > 0) {
+    data.sameAs = socialProfiles;
+  }
+
+  return data;
 }
 
 export function organizationSchema() {
-  return {
+  const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${SITE}/#organization`,
     name: site.name,
     url: SITE,
-    logo: `${SITE}/images/logo.svg`,
-    email: site.email,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE}/images/logo.svg`,
+      width: 260,
+      height: 64,
+    },
     telephone: site.phone,
   };
+
+  if (socialProfiles.length > 0) {
+    data.sameAs = socialProfiles;
+  }
+
+  return data;
 }
 
 export function websiteSchema() {
@@ -67,6 +87,27 @@ export function websiteSchema() {
     name: site.name,
     url: SITE,
     publisher: { '@id': `${SITE}/#organization` },
+    inLanguage: 'en-US',
+  };
+}
+
+export function webPageSchema(page: { title: string; description: string; pathname: string }) {
+  const url = new URL(page.pathname, SITE).href;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': `${SITE}/#dentist` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: `${SITE}/images/og-default.png`,
+    },
+    dateModified: site.lastUpdated,
     inLanguage: 'en-US',
   };
 }

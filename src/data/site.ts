@@ -8,6 +8,7 @@ export const site = {
   description:
     'Calm, modern dentistry for the whole family in South Austin. Same-day emergencies, most insurance accepted, and anxiety-friendly care.',
   url: 'https://fernwooddentalcare.com',
+  lastUpdated: '2026-07-08',
   email: 'hello@fernwooddentalcare.com',
   phone: '(512) 555-0142',
   phoneHref: 'tel:+15125550142',

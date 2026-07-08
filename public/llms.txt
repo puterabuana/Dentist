@@ -1,0 +1,36 @@
+# Fernwood Dental
+
+> Calm family dentistry in South Austin, TX.
+
+Fernwood Dental is a local dental practice website for families and new patients in South Austin. The site explains preventive dentistry, cosmetic dentistry, clear aligners, emergency dental care, new patient visits, office hours, contact details, and patient-focused care philosophy.
+
+## Key Pages
+
+- Home: https://fernwooddentalcare.com/
+- Dental services: https://fernwooddentalcare.com/services/
+- General and preventive dentistry: https://fernwooddentalcare.com/services/general-preventive/
+- Cosmetic dentistry: https://fernwooddentalcare.com/services/cosmetic/
+- Clear aligners: https://fernwooddentalcare.com/services/clear-aligners/
+- Emergency dental care: https://fernwooddentalcare.com/services/emergency/
+- New patients: https://fernwooddentalcare.com/new-patients/
+- Reviews: https://fernwooddentalcare.com/reviews/
+- Contact: https://fernwooddentalcare.com/contact/
+- Blog: https://fernwooddentalcare.com/blog/
+
+## Services
+
+- Routine dental exams, cleanings, and preventive care.
+- Tooth-colored fillings and straightforward treatment planning.
+- Cosmetic dentistry, whitening, veneers, bonding, and smile makeovers.
+- Clear aligner consultations, scans, custom aligners, and retainers.
+- Same-day emergency appointments for tooth pain, chips, and lost fillings.
+
+## Contact And Location
+
+- Phone: (512) 555-0142
+- Address: 1408 Larchmont Ave, Suite 5, Austin, TX 78704, US
+- Service area: South Austin, TX
+
+## Crawling
+
+Important HTML pages are linked from the main navigation, footer, sitemap, and page body. The XML sitemap is available at https://fernwooddentalcare.com/sitemap-index.xml.

@@ -53,7 +53,7 @@ const faqs = [
 
 const title = 'Fernwood Dental — Gentle Family Dentist in South Austin, TX';
 const description =
-  'Calm, modern dentistry for the whole family in South Austin. Same-day emergencies, most insurance accepted, and anxiety-friendly care. Book online today.';
+  'Family dentist in South Austin offering preventive, cosmetic, emergency, and clear aligner care. New patients can book a calm dental visit online.';
 ---
 <BaseLayout
   title={title}
@@ -65,10 +65,10 @@ const description =
     <div class="container hero-grid">
       <div class="hero-copy hero-rise">
         <p class="eyebrow">South Austin family dentistry</p>
-        <h1>Gentle dentistry, done right.</h1>
+        <h1>Gentle family dentistry in South Austin.</h1>
         <p class="lead">
-          Modern, calm care for the whole family — in the heart of South Austin. No
-          judgment, no rush, no cold clinic feeling.
+          Modern dental care for the whole family, from routine checkups to urgent tooth
+          pain, in the heart of South Austin. No judgment, no rush, no cold clinic feeling.
         </p>
         <div class="hero-actions">
           <a href="/contact/" class="btn btn-primary">Book a visit</a>
@@ -97,12 +97,40 @@ const description =
     </div>
   </section>
 
+  <!-- Local SEO intro -->
+  <section class="section local-care" aria-labelledby="local-care-h">
+    <div class="container local-care-grid">
+      <div class="reveal">
+        <p class="eyebrow">South Austin dental care</p>
+        <h2 id="local-care-h">A family dentist for regular visits, emergencies, and confident smiles</h2>
+      </div>
+      <div class="local-care-copy reveal">
+        <p>
+          Fernwood Dental helps South Austin families keep dental care simple, calm, and
+          consistent. New patients can book a first visit for a comprehensive exam, gentle
+          cleaning, digital X-rays, and a clear treatment plan before any work begins.
+        </p>
+        <p>
+          Our dental services include preventive dentistry, tooth-colored fillings, cosmetic
+          whitening, clear aligners, and same-day emergency appointments for pain, chips, or
+          lost fillings. Every visit is designed around comfort, transparent costs, and care
+          that fits real family schedules.
+        </p>
+        <ul class="local-care-list" aria-label="Popular dental care options">
+          <li>Routine dental checkups and cleanings</li>
+          <li>Emergency dentist visits for tooth pain and broken teeth</li>
+          <li>Cosmetic dentistry, teeth whitening, and clear aligners</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- Why Fernwood -->
   <section class="section" aria-labelledby="why-h">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Why Fernwood</p>
-        <h2 id="why-h">A different feeling at the dentist</h2>
+        <h2 id="why-h">A different feeling at your South Austin dentist</h2>
       </div>
       <div class="why-grid">
         {
@@ -123,8 +151,8 @@ const description =
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Services</p>
-        <h2 id="services-h">Everything your smile needs</h2>
-        <p class="lead">Comfort-first care, from routine cleanings to a brighter smile.</p>
+        <h2 id="services-h">Dental services for every smile</h2>
+        <p class="lead">Comfort-first dental care, from routine cleanings to a brighter smile.</p>
       </div>
       <div class="services-grid">
         {services.map((s) => <ServiceCard {...s} />)}
@@ -144,7 +172,7 @@ const description =
       />
       <div class="reveal">
         <p class="eyebrow">Meet the team</p>
-        <h2 id="team-h">Care from people who get it</h2>
+        <h2 id="team-h">Care from a family dentist who gets it</h2>
         <p class="lead">
           Our lead dentist, <strong>Dr. Maya Reyes, DDS</strong>, is known for explaining
           everything before she does it — no surprises, no jargon, no rush. She leads a small
@@ -160,7 +188,7 @@ const description =
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Patient stories</p>
-        <h2 id="reviews-h">Loved by nervous patients</h2>
+        <h2 id="reviews-h">Dental care loved by nervous patients</h2>
       </div>
       <div class="reviews-grid">
         {reviews.slice(0, 3).map((r) => <ReviewCard {...r} />)}
@@ -175,7 +203,7 @@ const description =
   <CtaBand
     soft
     eyebrow="New patients"
-    title="Your first visit is easy."
+    title="Your first dental visit is easy."
     text="We'll handle the paperwork and your insurance check before you arrive."
     primaryLabel="What to expect"
     primaryHref="/new-patients/"
@@ -269,6 +297,49 @@ const description =
   .narrow {
     max-width: 820px;
   }
+  .local-care {
+    background: var(--surface);
+  }
+  .local-care-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+  .local-care h2 {
+    margin: 0;
+  }
+  .local-care-copy {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .local-care-copy p {
+    margin: 0 0 1rem;
+  }
+  .local-care-list {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .local-care-list li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .local-care-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--mint);
+  }
 
   .why-grid {
     display: grid;
@@ -336,7 +407,8 @@ const description =
       max-width: 360px;
     }
     .why-grid,
-    .reviews-grid {
+    .reviews-grid,
+    .local-care-grid {
       grid-template-columns: 1fr;
     }
     .team-teaser {

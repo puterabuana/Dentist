@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import Schema from '../components/Schema.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { site } from '../data/site';
-import { organizationSchema, websiteSchema, breadcrumbSchema } from '../lib/schema';
+import { organizationSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../lib/schema';
 
 interface Props {
   title: string;
@@ -29,12 +29,14 @@ const {
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImageUrl = new URL(ogImage, site.url).href;
+const modifiedTime = new Date(site.lastUpdated).toISOString();
 
 // Assemble schema: global Organization + WebSite always; page schema + breadcrumbs when present.
 const pageSchema = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const allSchema = [
   organizationSchema(),
   websiteSchema(),
+  webPageSchema({ title, description, pathname: Astro.url.pathname }),
   ...(breadcrumbs && breadcrumbs.length ? [breadcrumbSchema(breadcrumbs)] : []),
   ...pageSchema,
 ];
@@ -48,7 +50,10 @@ const allSchema = [
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+    />
     <meta name="theme-color" content="#123A34" />
     <meta name="author" content={site.name} />
 
@@ -60,6 +65,7 @@ const allSchema = [
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:updated_time" content={modifiedTime} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
