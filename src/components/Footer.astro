@@ -1,5 +1,5 @@
 ---
-import { site, nav, services } from '../data/site';
+import { site } from '../data/site';
 import Icon from './Icon.astro';
 const year = new Date().getFullYear();
 const socialLinks = [
@@ -7,14 +7,29 @@ const socialLinks = [
   { href: site.social.instagram, label: 'Instagram', mark: '◎' },
   { href: site.social.google, label: 'Google Business Profile', mark: 'G' },
 ].filter((item) => item.href && item.href !== '#');
+const footerNav = [
+  { label: 'Homepage', href: '/' },
+  { label: 'Dental services', href: '/services/' },
+  { label: 'Our team', href: '/about/' },
+  { label: 'New patient info', href: '/new-patients/' },
+  { label: 'Patient reviews', href: '/reviews/' },
+  { label: 'Contact the office', href: '/contact/' },
+  { label: 'Dental articles', href: '/blog/' },
+];
+const footerServices = [
+  { label: 'Preventive dental care', href: '/services/general-preventive/' },
+  { label: 'Cosmetic smile care', href: '/services/cosmetic/' },
+  { label: 'Clear aligner treatment', href: '/services/clear-aligners/' },
+  { label: 'Same-day dental help', href: '/services/emergency/' },
+];
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="/" class="brand" aria-label={`${site.name} — home`}>
+      <div class="brand">
         <span class="brand-mark" aria-hidden="true"><Icon name="leaf" size={22} /></span>
         <span class="brand-name">Fernwood<span class="brand-dot">.</span></span>
-      </a>
+      </div>
       <p class="footer-tagline">
         Gentle, modern dentistry for people who'd rather be anywhere else.
       </p>
@@ -32,15 +47,14 @@ const socialLinks = [
     <nav class="footer-col" aria-label="Site">
       <h2 class="footer-heading">Explore</h2>
       <ul>
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href="/blog/">Blog</a></li>
+        {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
 
     <nav class="footer-col" aria-label="Services">
       <h2 class="footer-heading">Services</h2>
       <ul>
-        {services.map((s) => <li><a href={s.href}>{s.title}</a></li>)}
+        {footerServices.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
 
@@ -53,7 +67,7 @@ const socialLinks = [
           <span class="indent">{site.address.locality}, {site.address.region} {site.address.postalCode}</span>
         </p>
         <p>
-          <a href={site.phoneHref}><Icon name="phone" size={16} /> {site.phone}</a>
+          <a href={site.phoneHref}><Icon name="phone" size={16} /> Office phone {site.phone}</a>
         </p>
         <p>
           <a href="/contact/"><Icon name="mail" size={16} /> Send a message</a>

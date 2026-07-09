@@ -36,6 +36,24 @@ const why = [
   },
 ];
 
+const careSteps = [
+  {
+    title: 'A clear first dental exam',
+    text:
+      'Your first appointment starts with a conversation, not a lecture. We review your dental history, take comfortable digital X-rays when needed, check your gums and teeth, and explain every finding in plain language.',
+  },
+  {
+    title: 'Treatment plans that make sense',
+    text:
+      'If you need care beyond a cleaning, we show the options, timing, insurance estimate, and what can safely wait. Patients leave with priorities, not pressure, so family dentistry feels easier to keep up with.',
+  },
+  {
+    title: 'Support between visits',
+    text:
+      'Good dental care continues after you leave the chair. We share practical home-care tips, schedule reminders, and help with urgent questions about tooth pain, chipped teeth, aligners, whitening sensitivity, or new symptoms.',
+  },
+];
+
 const faqs = [
   {
     q: 'Do you take new patients?',
@@ -71,7 +89,7 @@ const description =
           pain, in the heart of South Austin. No judgment, no rush, no cold clinic feeling.
         </p>
         <div class="hero-actions">
-          <a href="/contact/" class="btn btn-primary">Book a visit</a>
+          <a href="/contact/" class="btn btn-primary">Request an appointment</a>
           <a href="/services/" class="btn btn-outline">See our services</a>
         </div>
         <ul class="hero-trust">
@@ -121,6 +139,39 @@ const description =
           <li>Emergency dentist visits for tooth pain and broken teeth</li>
           <li>Cosmetic dentistry, teeth whitening, and clear aligners</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient care path -->
+  <section class="section care-path" aria-labelledby="care-path-h">
+    <div class="container care-path-grid">
+      <div class="care-path-intro reveal">
+        <p class="eyebrow">What to expect</p>
+        <h2 id="care-path-h">Dental visits planned around comfort, clarity, and prevention</h2>
+        <p class="lead">
+          A healthy smile is easier to maintain when the process feels predictable. Our South
+          Austin dental team focuses on prevention first, early treatment when it matters, and
+          calm communication at every step.
+        </p>
+        <p>
+          We also encourage patients to use trusted education sources between visits, including
+          <a href="https://www.mouthhealthy.org/" rel="noopener noreferrer">MouthHealthy dental tips</a>
+          from the American Dental Association.
+        </p>
+      </div>
+      <div class="care-path-list reveal">
+        {
+          careSteps.map((step, index) => (
+            <article class="care-path-step">
+              <span class="care-step-number" aria-hidden="true">{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -207,7 +258,7 @@ const description =
     text="We'll handle the paperwork and your insurance check before you arrive."
     primaryLabel="What to expect"
     primaryHref="/new-patients/"
-    secondaryLabel="Book a visit"
+    secondaryLabel="Schedule a visit"
     secondaryHref="/contact/"
   />
 
@@ -340,6 +391,56 @@ const description =
     border-radius: 999px;
     background: var(--mint);
   }
+  .care-path {
+    background: linear-gradient(180deg, var(--paper), #f8fbf7);
+  }
+  .care-path-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: start;
+  }
+  .care-path-intro p:not(.eyebrow):not(.lead) {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 1rem;
+  }
+  .care-path-intro a {
+    color: var(--mint);
+    font-weight: 700;
+  }
+  .care-path-list {
+    display: grid;
+    gap: 1rem;
+  }
+  .care-path-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .care-path-step:first-child {
+    padding-top: 0;
+  }
+  .care-step-number {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: var(--mint-soft);
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .care-path-step h3 {
+    margin: 0 0 0.35rem;
+  }
+  .care-path-step p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.65;
+  }
 
   .why-grid {
     display: grid;
@@ -408,7 +509,8 @@ const description =
     }
     .why-grid,
     .reviews-grid,
-    .local-care-grid {
+    .local-care-grid,
+    .care-path-grid {
       grid-template-columns: 1fr;
     }
     .team-teaser {
